@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<JavaBean xmlns="http://xmlns.oracle.com/adfm/beanmodel" version="12.1.3.13.52" id="GET_USER_PROFILE"
-          Package="PROFILE_DC.Types" BeanClass="PROFILE_DC.Types.GET_USER_PROFILE" isJavaBased="false">
-  <AccessorAttribute id="SOAHeader" IsCollection="false" BeanClass="PROFILE_DC.Types.GET_USER_PROFILE.SOAHeader"/>
-  <AccessorAttribute id="body" IsCollection="false" BeanClass="PROFILE_DC.Types.GET_USER_PROFILE.body"/>
-</JavaBean>

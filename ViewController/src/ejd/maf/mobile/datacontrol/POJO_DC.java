@@ -6,7 +6,10 @@ import ejd.maf.mobile.entities.SOAHeader;
 
 import java.math.BigDecimal;
 
+import java.text.SimpleDateFormat;
+
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import javax.el.ValueExpression;
@@ -65,8 +68,8 @@ public class POJO_DC {
         pTypes.add(String.class);   
         
         pNames.add("P_EFFECTIVE_DATE");
-        // pValues.add("2015-03-10T19:58:00.000Z"); // should be sysdate
-        pValues.add("2015-03-01T00:00:00");
+        // Balance as of today, in the xsd:dateTime format the service expects
+        pValues.add(new SimpleDateFormat("yyyy-MM-dd'T'00:00:00").format(new Date()));
         pTypes.add(String.class);   
         
        

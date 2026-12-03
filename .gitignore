@@ -13,3 +13,12 @@ L*.log
 ~$*
 .DS_Store
 Thumbs.db
+
+# JDeveloper and MAF build output and caches (rebuilt on every deploy)
+.data/
+deploy/
+*/deploy/
+*/classes/
+*.apk
+*.ipa
+*.lck

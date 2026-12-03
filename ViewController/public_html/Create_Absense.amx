@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+  <amx:panelPage id="pp1">
+    <amx:facet name="header">
+            <amx:outputText value="Vacation Request"  inlineStyle="color:white;align:center;" id="ot1"/>
+        </amx:facet>
+        <amx:facet name="primary">
+            <amx:commandLink action="__back" id="cl1">
+                    <amx:image inlineStyle="width:30px;height:30px;margin-top:-6px" source="/images/springboard.png" id="i1"/>
+            </amx:commandLink>
+        </amx:facet>
+    <amx:panelFormLayout id="pfl1">
+      <amx:inputText value="#{bindings.P_VALIDATE.inputValue}" label = "P_validate" id="it2"
+                     inlineStyle="background-color:Highlight;" rendered="false">
+        <amx:convertNumber groupingUsed="false" id="cn1"/>
+      </amx:inputText>
+      <amx:inputDate value="#{bindings.P_EFFECTIVE_DATE.inputValue}" label="Effective Date"
+                     id="id1" inputType="datetime" rendered="false"/>
+      <amx:inputText value="#{bindings.P_PERSON_ID.inputValue}" label="Person ID" id="it5" inlineStyle="background-color:Highlight;"
+                     rendered="false"/>
+      <amx:inputText value="#{bindings.P_BUSINESS_GROUP_ID.inputValue}"
+                     label="Business Group" id="it3" rendered="false"/>
+                     
+
+                     
+      <amx:selectOneChoice label="Vacation Type" id="soc1" inlineStyle="height:60px;background-color:Highlight;"
+      value="#{bindings.P_ABSENCE_ATTENDANCE_TYPE_ID.inputValue}" >
+            <amx:selectItem id="si1" label = "Type1" value="932" />
+                <?audit suppress oracle.ide.xml.wellformedness-error?>
+            
+            <amx:selectItem id="si2" label = "Type2" value="931"/>
+            <amx:selectItem id="si3" label = "Type3" value="933"/>
+            <amx:selectItem id="si4" label = "Type4" value="934"/>
+        </amx:selectOneChoice> 
+        
+                            
+      <amx:inputDate value="#{bindings.P_DATE_START.inputValue}" inputType="datetime" label="Start Date" id="id3"/>
+      <amx:inputDate value="#{bindings.P_DATE_END.inputValue}" inputType="datetime" label="End Date" id="id2" inlineStyle="background-color:Highlight;"/>
+      <amx:inputText value="#{bindings.P_ABSENCE_DAYS.inputValue}" label="Absence Date"
+                     id="it4" rendered="false"/>
+    </amx:panelFormLayout>
+    <amx:commandButton actionListener="#{bindings.CREATE_PERSON_ABSENCE.execute}" text="Request Vacation"
+                       action="ABS_RESP"
+                       disabled="#{!bindings.CREATE_PERSON_ABSENCE.enabled}" id="cb3" styleClass="button">
+                      <amx:setPropertyListener id="spl3"   from ="#{pageFlowScope.BusGroupID}"
+                                        to ="#{bindings.P_BUSINESS_GROUP_ID.inputValue}"/>
+                      <amx:setPropertyListener id="spl4" from="#{pageFlowScope.PersonID}"
+                                        to = "#{bindings.P_PERSON_ID.inputValue}"/>
+                      <amx:setPropertyListener id="spl1"  from="0"
+                                                    to="#{bindings.P_VALIDATE.inputValue}"    />
+                      <amx:setPropertyListener id="spl2"  from="#{bindings.P_DATE_START.inputValue}"
+                                                    to="#{bindings.P_EFFECTIVE_DATE.inputValue}"/>
+    </amx:commandButton>
+  </amx:panelPage>
+</amx:view>

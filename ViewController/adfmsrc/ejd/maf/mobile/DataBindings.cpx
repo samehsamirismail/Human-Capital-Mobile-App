@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://xmlns.oracle.com/adfm/application" version="12.1.3.2.36" id="DataBindings"
+             SeparateXMLFiles="false" Package="ejd.maf.mobile" ClientType="Generic">
+  <pageMap>
+    <page path="/Create_Absense.amx" usageId="ejd_maf_mobile_Create_AbsensePageDef"/>
+    <page path="/Abs_Resp.amx" usageId="ejd_maf_mobile_Abs_RespPageDef"/>
+    <page path="/LoginView.amx" usageId="ejd_maf_mobile_LoginViewPageDef"/>
+    <page path="/VacationView.amx" usageId="ejd_maf_mobile_VacationViewPageDef"/>
+    <page path="/GetProfile.amx" usageId="ejd_maf_mobile_GetProfilePageDef"/>
+    <page path="/ProfileView.amx" usageId="ejd_maf_mobile_ProfileViewPageDef"/>
+    <page path="/feature1/ViewController-task-flow.xml#ViewController-task-flow@GET_USER_PROFILE"
+          usageId="ejd_maf_mobile_ViewController_task_flow_ViewController_task_flow_GET_USER_PROFILEPageDef"/>
+    <page path="/TestProfileView.amx" usageId="ejd_maf_mobile_TestProfileViewPageDef"/>
+    <page path="/MainView.amx" usageId="ejd_maf_mobile_MainViewPageDef"/>
+    <page path="/TestView1.amx" usageId="ejd_maf_mobile_TestView1PageDef"/>
+    <page path="/Vacview1.amx" usageId="ejd_maf_mobile_Vacview1PageDef"/>
+    <page path="/feature1/ViewController-task-flow.xml#ViewController-task-flow@CalcVacationBalance"
+          usageId="ejd_maf_mobile_ViewController_task_flow_ViewController_task_flow_CalcVacationBalancePageDef"/>
+    <page path="/WorkListView.amx" usageId="ejd_maf_mobile_WorkListViewPageDef"/>
+  </pageMap>
+  <pageDefinitionUsages>
+    <page id="ejd_maf_mobile_Create_AbsensePageDef" path="ejd.maf.mobile.pageDefs.Create_AbsensePageDef"/>
+    <page id="ejd_maf_mobile_Abs_RespPageDef" path="ejd.maf.mobile.pageDefs.Abs_RespPageDef"/>
+    <page id="ejd_maf_mobile_LoginViewPageDef" path="ejd.maf.mobile.pageDefs.LoginViewPageDef"/>
+    <page id="ejd_maf_mobile_VacationViewPageDef" path="ejd.maf.mobile.pageDefs.VacationViewPageDef"/>
+    <page id="ejd_maf_mobile_GetProfilePageDef" path="ejd.maf.mobile.pageDefs.GetProfilePageDef"/>
+    <page id="ejd_maf_mobile_ProfileViewPageDef" path="ejd.maf.mobile.pageDefs.ProfileViewPageDef"/>
+    <page id="ejd_maf_mobile_ViewController_task_flow_ViewController_task_flow_GET_USER_PROFILEPageDef"
+          path="feature1.ViewController_task_flow_ViewController_task_flow_GET_USER_PROFILEPageDef"/>
+    <page id="ejd_maf_mobile_TestProfileViewPageDef" path="ejd.maf.mobile.pageDefs.TestProfileViewPageDef"/>
+    <page id="ejd_maf_mobile_MainViewPageDef" path="ejd.maf.mobile.pageDefs.MainViewPageDef"/>
+    <page id="ejd_maf_mobile_TestView1PageDef" path="ejd.maf.mobile.pageDefs.TestView1PageDef"/>
+    <page id="ejd_maf_mobile_Vacview1PageDef" path="ejd.maf.mobile.pageDefs.Vacview1PageDef"/>
+    <page id="ejd_maf_mobile_ViewController_task_flow_ViewController_task_flow_CalcVacationBalancePageDef"
+          path="feature1.ViewController_task_flow_ViewController_task_flow_CalcVacationBalancePageDef"/>
+    <page id="ejd_maf_mobile_WorkListViewPageDef" path="ejd.maf.mobile.pageDefs.WorkListViewPageDef"/>
+  </pageDefinitionUsages>
+  <dataControlUsages>
+    <dc id="VAC_HSTR_DC" path="ejd.maf.mobile.VAC_HSTR_DC"/>
+    <dc id="POJO_DC" path="ejd.maf.mobile.POJO_DC"/>
+    <dc id="PROFILE_DC" path="ejd.maf.mobile.PROFILE_DC"/>
+    <dc id="VACATIONS_DC" path="ejd.maf.mobile.VACATIONS_DC"/>
+    <dc id="Login_DC" path="ejd.maf.mobile.Login_DC"/>
+    <dc id="HR_Absense" path="ejd.maf.mobile.HR_Absense"/>
+  </dataControlUsages>
+</Application>

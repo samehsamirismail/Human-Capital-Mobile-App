@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+  <amx:panelPage id="pp1">
+<amx:image height="50%" width="50%"  source="/images/MainLogo.png" id="i1"
+           inlineStyle='border-radius:20px 20px 20px 20px; width:100%;'><?audit suppress oracle.ide.xml.validation-error?></amx:image>
+<amx:outputText value="Login to your account" id="ot1" inlineStyle="position:center; text-align:center;"/>
+<amx:spacer id="s1" height="2"/>
+    
+      <amx:inputText value="#{bindings.P_USER.inputValue}"                      
+                     hintText="User Name"
+                     styleClass="userTextUpper"
+                     id="it2"/>
+    <amx:spacer id="s2" height="2"/>
+    <amx:inputText value="#{bindings.P_PWD.inputValue}"                      
+                     hintText="Password" secret="true"
+                     styleClass="userTextLower"
+                     id="it1"/>
+                     
+    
+    <amx:outputText value="#{pageFlowScope.LogResp}" id="ot2"  inlineStyle="visible:hidden;" rendered="false"/>
+    
+    <amx:commandButton actionListener="#{bindings.VALIDATE_LOGIN.execute}" 
+                       text="Login"
+                       styleClass="button"
+                       action="LOG_RT"
+                       disabled="#{!bindings.VALIDATE_LOGIN.enabled}" id="cb1"
+                       inlineStyle="color:ActiveCaption;">
+      <amx:setPropertyListener id="spl1"  from="#{bindings.Return.inputValue}"
+                                          to="#{pageFlowScope.LogResp}"/>
+      <amx:setPropertyListener id="spl2"  from="#{bindings.P_USER.inputValue}"
+                                          to="#{pageFlowScope.UserName}"/>
+    </amx:commandButton>
+  </amx:panelPage>
+</amx:view>

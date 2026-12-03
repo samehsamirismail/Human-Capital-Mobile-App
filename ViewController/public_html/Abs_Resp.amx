@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+  <amx:panelPage id="pp1">
+     <amx:facet name="header">
+            <amx:outputText value="Vacation Request"  inlineStyle="color:white;align:center;" id="ot1"/>
+        </amx:facet>
+        <amx:facet name="primary">
+            <amx:commandLink action="__back" id="cl1">
+                    <amx:image inlineStyle="width:30px;height:30px;margin-top:-6px" source="/images/springboard.png" id="i1"/>
+            </amx:commandLink>
+        </amx:facet>
+    <amx:outputText value="Successful" id="ot14"/>
+    <amx:panelFormLayout id="pfl1" rendered="false">
+      <amx:panelLabelAndMessage label="Absence Days" id="plam7" inlineStyle="background-color:Highlight;">
+        <amx:outputText value="#{bindings.P_ABSENCE_DAYS.inputValue}" id="ot8" />
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="Absence Hours" id="plam10">
+        <amx:outputText value="#{bindings.P_ABSENCE_HOURS.inputValue}" id="ot11"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="Absence Attendence ID" id="plam11" inlineStyle="background-color:Highlight;">
+        <amx:outputText value="#{bindings.P_ABSENCE_ATTENDANCE_ID.inputValue}" id="ot12"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="Object Versioin Number" id="plam9" >
+        <amx:outputText value="#{bindings.P_OBJECT_VERSION_NUMBER.inputValue}" id="ot10"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="Occurence" id="plam2" inlineStyle="background-color:Highlight;">
+        <amx:outputText value="#{bindings.P_OCCURRENCE.inputValue}" id="ot3"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.P_DUR_DYS_LESS_WARNING.hints.label}" id="plam1">
+        <amx:outputText value="#{bindings.P_DUR_DYS_LESS_WARNING.inputValue}" id="ot2">
+          <amx:convertNumber groupingUsed="false" id="cn1"/>
+        </amx:outputText>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.P_DUR_HRS_LESS_WARNING.hints.label}" id="plam12" inlineStyle="background-color:Highlight;">
+        <amx:outputText value="#{bindings.P_DUR_HRS_LESS_WARNING.inputValue}" id="ot13">
+          <amx:convertNumber groupingUsed="false" id="cn7"/>
+        </amx:outputText>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.P_EXCEEDS_PTO_ENTIT_WARNING.hints.label}" id="plam5">
+        <amx:outputText value="#{bindings.P_EXCEEDS_PTO_ENTIT_WARNING.inputValue}" id="ot6">
+          <amx:convertNumber groupingUsed="false" id="cn4"/>
+        </amx:outputText>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.P_EXCEEDS_RUN_TOTAL_WARNING.hints.label}" id="plam4" inlineStyle="background-color:Highlight;">
+        <amx:outputText value="#{bindings.P_EXCEEDS_RUN_TOTAL_WARNING.inputValue}" id="ot5">
+          <amx:convertNumber groupingUsed="false" id="cn3"/>
+        </amx:outputText>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.P_ABS_OVERLAP_WARNING.hints.label}" id="plam8">
+        <amx:outputText value="#{bindings.P_ABS_OVERLAP_WARNING.inputValue}" id="ot9">
+          <amx:convertNumber groupingUsed="false" id="cn6"/>
+        </amx:outputText>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.P_ABS_DAY_AFTER_WARNING.hints.label}" id="plam6" inlineStyle="background-color:Highlight;">
+        <amx:outputText value="#{bindings.P_ABS_DAY_AFTER_WARNING.inputValue}" id="ot7">
+          <amx:convertNumber groupingUsed="false" id="cn5"/>
+        </amx:outputText>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.P_DUR_OVERWRITTEN_WARNING.hints.label}" id="plam3">
+        <amx:outputText value="#{bindings.P_DUR_OVERWRITTEN_WARNING.inputValue}" id="ot4">
+          <amx:convertNumber groupingUsed="false" id="cn2"/>
+        </amx:outputText>
+      </amx:panelLabelAndMessage>
+    </amx:panelFormLayout>
+  </amx:panelPage>
+</amx:view>

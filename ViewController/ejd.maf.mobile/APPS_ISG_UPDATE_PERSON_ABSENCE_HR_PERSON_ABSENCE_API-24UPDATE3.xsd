@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<schema targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/update_person_absence/" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:db="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/update_person_absence/" elementFormDefault="qualified">
+  <element name="InputParameters">
+    <complexType>
+      <sequence>
+        <element name="P_VALIDATE" type="int" db:index="1" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_EFFECTIVE_DATE" type="dateTime" db:index="2" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_ABSENCE_ATTENDANCE_ID" type="decimal" db:index="3" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_ATTENDANCE_REASON_ID" type="decimal" db:index="4" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_COMMENTS" type="string" db:index="5" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_DATE_NOTIFICATION" type="dateTime" db:index="6" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_DATE_PROJECTED_START" type="dateTime" db:index="7" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_TIME_PROJECTED_START" type="string" db:index="8" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_DATE_PROJECTED_END" type="dateTime" db:index="9" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_TIME_PROJECTED_END" type="string" db:index="10" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_DATE_START" type="dateTime" db:index="11" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_TIME_START" type="string" db:index="12" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_DATE_END" type="dateTime" db:index="13" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_TIME_END" type="string" db:index="14" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABSENCE_DAYS" type="decimal" db:index="15" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_ABSENCE_HOURS" type="decimal" db:index="16" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_AUTHORISING_PERSON_ID" type="decimal" db:index="17" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_REPLACEMENT_PERSON_ID" type="decimal" db:index="18" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE_CATEGORY" type="string" db:index="19" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE1" type="string" db:index="20" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE2" type="string" db:index="21" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE3" type="string" db:index="22" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE4" type="string" db:index="23" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE5" type="string" db:index="24" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE6" type="string" db:index="25" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE7" type="string" db:index="26" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE8" type="string" db:index="27" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE9" type="string" db:index="28" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE10" type="string" db:index="29" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE11" type="string" db:index="30" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE12" type="string" db:index="31" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE13" type="string" db:index="32" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE14" type="string" db:index="33" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE15" type="string" db:index="34" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE16" type="string" db:index="35" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE17" type="string" db:index="36" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE18" type="string" db:index="37" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE19" type="string" db:index="38" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ATTRIBUTE20" type="string" db:index="39" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_PERIOD_OF_INCAPACITY_ID" type="decimal" db:index="40" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_SSP1_ISSUED" type="string" db:index="41" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_MATERNITY_ID" type="decimal" db:index="42" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_SICKNESS_START_DATE" type="dateTime" db:index="43" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_SICKNESS_END_DATE" type="dateTime" db:index="44" db:type="DATE" minOccurs="0" nillable="true"/>
+        <element name="P_PREGNANCY_RELATED_ILLNESS" type="string" db:index="45" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_REASON_FOR_NOTIFICATION_DELA" type="string" db:index="46" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ACCEPT_LATE_NOTIFICATION_FLA" type="string" db:index="47" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_LINKED_ABSENCE_ID" type="decimal" db:index="48" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_BATCH_ID" type="decimal" db:index="49" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION_CATEGORY" type="string" db:index="50" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION1" type="string" db:index="51" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION2" type="string" db:index="52" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION3" type="string" db:index="53" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION4" type="string" db:index="54" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION5" type="string" db:index="55" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION6" type="string" db:index="56" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION7" type="string" db:index="57" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION8" type="string" db:index="58" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION9" type="string" db:index="59" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION10" type="string" db:index="60" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION11" type="string" db:index="61" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION12" type="string" db:index="62" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION13" type="string" db:index="63" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION14" type="string" db:index="64" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION15" type="string" db:index="65" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION16" type="string" db:index="66" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION17" type="string" db:index="67" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION18" type="string" db:index="68" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION19" type="string" db:index="69" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION20" type="string" db:index="70" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION21" type="string" db:index="71" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION22" type="string" db:index="72" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION23" type="string" db:index="73" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION24" type="string" db:index="74" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION25" type="string" db:index="75" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION26" type="string" db:index="76" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION27" type="string" db:index="77" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION28" type="string" db:index="78" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION29" type="string" db:index="79" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_INFORMATION30" type="string" db:index="80" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_ABSENCE_CASE_ID" type="decimal" db:index="81" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_PROGRAM_APPLICATION_ID" type="decimal" db:index="82" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_CALLED_FROM" type="decimal" db:index="83" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_OBJECT_VERSION_NUMBER" type="decimal" db:index="84" db:type="NUMBER" minOccurs="0" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+  <element name="OutputParameters">
+    <complexType>
+      <sequence>
+        <element name="P_ABSENCE_DAYS" type="decimal" db:index="15" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_ABSENCE_HOURS" type="decimal" db:index="16" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_OBJECT_VERSION_NUMBER" type="decimal" db:index="84" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_DUR_DYS_LESS_WARNING" type="int" db:index="85" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_DUR_HRS_LESS_WARNING" type="int" db:index="86" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_EXCEEDS_PTO_ENTIT_WARNING" type="int" db:index="87" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_EXCEEDS_RUN_TOTAL_WARNING" type="int" db:index="88" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_OVERLAP_WARNING" type="int" db:index="89" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_ABS_DAY_AFTER_WARNING" type="int" db:index="90" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_DUR_OVERWRITTEN_WARNING" type="int" db:index="91" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_DEL_ELEMENT_ENTRY_WARNING" type="int" db:index="92" db:type="INTEGER" minOccurs="0" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

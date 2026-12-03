@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+  <amx:panelPage id="pp1">
+  <amx:facet name="header">
+            <amx:outputText value="Vacation Balance"  inlineStyle="color:white;align:center;" id="ot1"/>
+        </amx:facet>
+        <amx:facet name="primary">
+            <amx:commandLink action="__back" id="cl1">
+                    <amx:image inlineStyle="width:30px;height:30px;margin-top:-6px" source="/images/springboard.png" id="i1"/>
+            </amx:commandLink>
+        </amx:facet>
+    <amx:outputText value="#{pageFlowScope.PersonID}" id="ot3"/>
+    <amx:panelFormLayout id="pfl1">
+      <amx:inputText value="#{bindings.P_PERSON_ID.inputValue}" label="Person ID" id="it1" inlineStyle="background-color:Highlight;"/>
+      <amx:inputDate value="#{bindings.P_EFFECTIVE_DATE.inputValue}" label="Effective Date"
+                     id="id1"/>
+      <amx:inputText value="#{bindings.P_BUSINESS_GROUP_ID.inputValue}"
+                     label="Business Group ID" id="it2" inlineStyle="background-color:Highlight;"/>
+    </amx:panelFormLayout>
+    <amx:commandButton actionListener="#{bindings.GET_LEAVE_ENTITLEMENT.execute}" text="Inquire"
+                       disabled="#{!bindings.GET_LEAVE_ENTITLEMENT.enabled}" id="cb3" styleClass="button">
+      <amx:setPropertyListener id="spl1"
+                            from="#{bindings.Return.inputValue}"
+                            to="#{pageFlowScope.VBAL}"/>
+    </amx:commandButton>
+                       
+    <amx:panelLabelAndMessage label="My Balance:" id="plam1">
+      <amx:outputText value="#{pageFlowScope.VBAL}" id="ot2"/>
+    </amx:panelLabelAndMessage>
+  </amx:panelPage>
+</amx:view>

@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<schema targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_absence_hstry/get_absence_history/" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:db="http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_absence_hstry/get_absence_history/" elementFormDefault="qualified">
+  <element name="InputParameters">
+    <complexType>
+      <sequence>
+        <element name="P_BUSINESS_GROUP_ID" type="decimal" db:index="1" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_PERSON_ID" type="decimal" db:index="2" db:type="NUMBER" minOccurs="0" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+  <element name="OutputParameters">
+    <complexType>
+      <sequence>
+        <element name="P_ABSENCE_ARRAY" type="db:APPS.XX_EJD_HR_ABSENCX2082001X1X3" db:index="3" db:type="Array" minOccurs="0" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+  <complexType name="APPS.XX_EJD_HR_ABSENCX2082001X1X3">
+    <sequence>
+      <element name="P_ABSENCE_ARRAY_ITEM" type="db:APPS.XX_EJD_HR_ABSENCX2082001X1X4" db:type="Struct" minOccurs="0" maxOccurs="unbounded" nillable="true"/>
+    </sequence>
+  </complexType>
+  <complexType name="APPS.XX_EJD_HR_ABSENCX2082001X1X4">
+    <sequence>
+      <element name="START_DATE" type="dateTime" db:type="DATE" minOccurs="0" nillable="true"/>
+      <element name="END_DATE" type="dateTime" db:type="DATE" minOccurs="0" nillable="true"/>
+      <element name="ABSENCE_TYPE" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ABSENCE_ATTENDANCE_TYPE_ID" type="decimal" db:type="NUMBER" minOccurs="0" nillable="true"/>
+      <element name="ABSENCE_CATEGORY" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ABSENCE_CATEGORY_CODE" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ABSENCE_HOURS" type="decimal" db:type="NUMBER" minOccurs="0" nillable="true"/>
+      <element name="APPROVAL_STATUS" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="APPROVAL_STATUS_CODE" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ABSENCE_STATUS" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ABSENCE_STATUS_CODE" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="SUPPORTING_DOCUMENTS" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="20"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="CANCEL_ICON" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="50"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="CONFIRM_ICON" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="50"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="UPDATE_ICON" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="50"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="DETAILS_ICON" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="50"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ABSENCE_ATTENDANCE_ID" type="decimal" db:type="NUMBER" minOccurs="0" nillable="true"/>
+      <element name="TRANSACTION_ID" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="50"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="SUPPORTINGDOCKEY" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="50"/>
+          </restriction>
+        </simpleType>
+      </element>
+      <element name="ABSENCE_DAYS" type="decimal" db:type="NUMBER" minOccurs="0" nillable="true"/>
+      <element name="FULL_NAME" db:type="VARCHAR2" minOccurs="0" nillable="true">
+        <simpleType>
+          <restriction base="string">
+            <maxLength value="100"/>
+          </restriction>
+        </simpleType>
+      </element>
+    </sequence>
+  </complexType>
+</schema>

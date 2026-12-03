@@ -1,0 +1,174 @@
+<References xmlns="http://xmlns.oracle.com/adf/jndi">
+  <Reference name="HR_Absense" className="oracle.adf.model.connection.webservice.impl.WebServiceConnectionImpl"
+             credentialStoreKey="HR_Absense" xmlns="">
+    <Factory className="oracle.adf.model.connection.webservice.api.WebServiceConnectionFactory"/>
+    <RefAddresses>
+      <XmlRefAddr addrType="WebServiceConnection">
+        <Contents>
+          <wsconnection description="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/?wsdl"
+                        service="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/}HR_PERSON_ABSENCE_API_Service">
+            <model name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/}HR_PERSON_ABSENCE_API_Service"
+                   xmlns="http://oracle.com/ws/model">
+              <service name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/}HR_PERSON_ABSENCE_API_Service">
+                <port name="HR_PERSON_ABSENCE_API_Port"
+                      binding="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/}HR_PERSON_ABSENCE_API_Binding">
+                  <soap username="transportUserName" password="transportPassword"
+                        addressUrl="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/"
+                        xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                  <operation name="CREATE_PERSON_ABSENCE">
+                    <soap soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/"
+                          xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                    <input name=""/>
+                    <output name=""/>
+                  </operation>
+                  <operation name="DELETE_PERSON_ABSENCE">
+                    <soap soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/"
+                          xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                    <input name=""/>
+                    <output name=""/>
+                  </operation>
+                  <operation name="UPDATE_PERSON_ABSENCE">
+                    <soap soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/"
+                          xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                    <input name=""/>
+                    <output name=""/>
+                  </operation>
+                </port>
+              </service>
+            </model>
+          </wsconnection>
+        </Contents>
+      </XmlRefAddr>
+      <SecureRefAddr addrType="transportPassword"/>
+      <SecureRefAddr addrType="transportUserName"/>
+    </RefAddresses>
+  </Reference>
+  <Reference name="Login_DC" className="oracle.adf.model.connection.webservice.impl.WebServiceConnectionImpl"
+             credentialStoreKey="Login_DC" xmlns="">
+    <Factory className="oracle.adf.model.connection.webservice.api.WebServiceConnectionFactory"/>
+    <RefAddresses>
+      <XmlRefAddr addrType="WebServiceConnection">
+        <Contents>
+          <wsconnection description="http://192.168.1.8:8000/webservices/SOAProvider/plsql/fnd_web_sec/?wsdl"
+                        service="{http://xmlns.oracle.com/apps/fnd/soaprovider/plsql/fnd_web_sec/}FND_WEB_SEC_Service">
+            <model name="{http://xmlns.oracle.com/apps/fnd/soaprovider/plsql/fnd_web_sec/}FND_WEB_SEC_Service"
+                   xmlns="http://oracle.com/ws/model">
+              <service name="{http://xmlns.oracle.com/apps/fnd/soaprovider/plsql/fnd_web_sec/}FND_WEB_SEC_Service">
+                <port name="FND_WEB_SEC_Port"
+                      binding="{http://xmlns.oracle.com/apps/fnd/soaprovider/plsql/fnd_web_sec/}FND_WEB_SEC_Binding">
+                  <soap username="transportUserName" password="transportPassword"
+                        addressUrl="http://192.168.1.8:8000/webservices/SOAProvider/plsql/fnd_web_sec/"
+                        xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                  <operation name="VALIDATE_LOGIN">
+                    <soap soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/fnd_web_sec/"
+                          xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                    <input name=""/>
+                    <output name=""/>
+                  </operation>
+                </port>
+              </service>
+            </model>
+          </wsconnection>
+        </Contents>
+      </XmlRefAddr>
+      <SecureRefAddr addrType="transportPassword"/>
+      <SecureRefAddr addrType="transportUserName"/>
+    </RefAddresses>
+  </Reference>
+  <Reference name="VACATIONS_DC" className="oracle.adf.model.connection.webservice.impl.WebServiceConnectionImpl"
+             credentialStoreKey="VACATIONS_DC" xmlns="">
+    <Factory className="oracle.adf.model.connection.webservice.api.WebServiceConnectionFactory"/>
+    <RefAddresses>
+      <XmlRefAddr addrType="WebServiceConnection">
+        <Contents>
+          <wsconnection description="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_ser/?wsdl"
+                        service="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/}XX_EJD_HR_SER_Service">
+            <model name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/}XX_EJD_HR_SER_Service"
+                   xmlns="http://oracle.com/ws/model">
+              <service name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/}XX_EJD_HR_SER_Service">
+                <port name="XX_EJD_HR_SER_Port"
+                      binding="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/}XX_EJD_HR_SER_Binding">
+                  <soap username="operations" password="welcome"
+                        addressUrl="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_ser/"
+                        xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                  <operation name="GET_LEAVE_ENTITLEMENT">
+                    <soap soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_ser/"
+                          xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                    <input name=""/>
+                    <output name=""/>
+                  </operation>
+                </port>
+              </service>
+            </model>
+          </wsconnection>
+        </Contents>
+      </XmlRefAddr>
+      <SecureRefAddr addrType="transportPassword"/>
+      <SecureRefAddr addrType="transportUserName"/>
+    </RefAddresses>
+  </Reference>
+  <Reference name="PROFILE_DC" className="oracle.adf.model.connection.webservice.impl.WebServiceConnectionImpl"
+             credentialStoreKey="PROFILE_DC" xmlns="">
+    <Factory className="oracle.adf.model.connection.webservice.api.WebServiceConnectionFactory"/>
+    <RefAddresses>
+      <XmlRefAddr addrType="WebServiceConnection">
+        <Contents>
+          <wsconnection description="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_prof/?wsdl"
+                        service="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_prof/}XX_EJD_HR_PROF_Service">
+            <model name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_prof/}XX_EJD_HR_PROF_Service"
+                   xmlns="http://oracle.com/ws/model">
+              <service name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_prof/}XX_EJD_HR_PROF_Service">
+                <port name="XX_EJD_HR_PROF_Port"
+                      binding="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_prof/}XX_EJD_HR_PROF_Binding">
+                  <soap username="transportUserName" password="transportPassword"
+                        addressUrl="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_prof/"
+                        xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                  <operation name="GET_USER_PROFILE">
+                    <soap soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_prof/"
+                          xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                    <input name=""/>
+                    <output name=""/>
+                  </operation>
+                </port>
+              </service>
+            </model>
+          </wsconnection>
+        </Contents>
+      </XmlRefAddr>
+      <SecureRefAddr addrType="transportPassword"/>
+      <SecureRefAddr addrType="transportUserName"/>
+    </RefAddresses>
+  </Reference>
+  <Reference name="VAC_HSTR_DC" className="oracle.adf.model.connection.webservice.impl.WebServiceConnectionImpl"
+             credentialStoreKey="VAC_HSTR_DC" xmlns="">
+    <Factory className="oracle.adf.model.connection.webservice.api.WebServiceConnectionFactory"/>
+    <RefAddresses>
+      <XmlRefAddr addrType="WebServiceConnection">
+        <Contents>
+          <wsconnection description="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_absence_hstry/?wsdl"
+                        service="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_absence_hstry/}XX_EJD_HR_ABSENCE_HSTRY_Service">
+            <model name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_absence_hstry/}XX_EJD_HR_ABSENCE_HSTRY_Service"
+                   xmlns="http://oracle.com/ws/model">
+              <service name="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_absence_hstry/}XX_EJD_HR_ABSENCE_HSTRY_Service">
+                <port name="XX_EJD_HR_ABSENCE_HSTRY_Port"
+                      binding="{http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_absence_hstry/}XX_EJD_HR_ABSENCE_HSTRY_Binding">
+                  <soap username="transportUserName" password="transportPassword"
+                        addressUrl="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_absence_hstry/"
+                        xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                  <operation name="GET_ABSENCE_HISTORY">
+                    <soap soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_absence_hstry/"
+                          xmlns="http://schemas.xmlsoap.org/wsdl/soap/"/>
+                    <input name=""/>
+                    <output name=""/>
+                  </operation>
+                </port>
+              </service>
+            </model>
+          </wsconnection>
+        </Contents>
+      </XmlRefAddr>
+      <SecureRefAddr addrType="transportPassword"/>
+      <SecureRefAddr addrType="transportUserName"/>
+    </RefAddresses>
+  </Reference>
+</References>

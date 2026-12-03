@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<definitions name="XX_EJD_HR_SER" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/" xmlns:tns="http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns1="http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/get_leave_entitlement/">
+  <types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/get_leave_entitlement/">
+      <include schemaLocation="APPS_XX_EJD_HR_SER_GET_LEAVE_ENTITLEMENT.xsd"/>
+    </schema>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/xx_ejd_hr_ser/">
+      <element name="SOAHeader">
+        <complexType>
+          <sequence>
+            <element name="Responsibility" minOccurs="0" type="string"/>
+            <element name="RespApplication" minOccurs="0" type="string"/>
+            <element name="SecurityGroup" minOccurs="0" type="string"/>
+            <element name="NLSLanguage" minOccurs="0" type="string"/>
+            <element name="Org_Id" minOccurs="0" type="string"/>
+          </sequence>
+        </complexType>
+      </element>
+    </schema>
+  </types>
+  <message name="GET_LEAVE_ENTITLEMENT_Input_Msg">
+    <part name="header" element="tns:SOAHeader"/>
+    <part name="body" element="tns1:InputParameters"/>
+  </message>
+  <message name="GET_LEAVE_ENTITLEMENT_Output_Msg">
+    <part name="body" element="tns1:OutputParameters"/>
+  </message>
+  <portType name="XX_EJD_HR_SER_PortType">
+    <operation name="GET_LEAVE_ENTITLEMENT">
+      <input message="tns:GET_LEAVE_ENTITLEMENT_Input_Msg"/>
+      <output message="tns:GET_LEAVE_ENTITLEMENT_Output_Msg"/>
+    </operation>
+  </portType>
+  <binding name="XX_EJD_HR_SER_Binding" type="tns:XX_EJD_HR_SER_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GET_LEAVE_ENTITLEMENT">
+      <soap:operation soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/xx_ejd_hr_ser/"/>
+      <input>
+        <soap:header message="tns:GET_LEAVE_ENTITLEMENT_Input_Msg" part="header" use="literal"/>
+        <soap:body use="literal" parts="body"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+  <service name="XX_EJD_HR_SER_Service">
+    <port name="XX_EJD_HR_SER_Port" binding="tns:XX_EJD_HR_SER_Binding">
+      <soap:address location="http://localhost:7101/HRDEMO_SOAP01-ViewController-context-root/VACATIONS_DCService"/>
+    </port>
+  </service>
+</definitions>

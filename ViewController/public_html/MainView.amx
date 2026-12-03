@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+    <amx:panelPage id="pp1">
+        
+        <amx:facet name="header">
+            <amx:outputText value="Main Menu"  inlineStyle="color:white;align:center;" id="ot1"/>
+        </amx:facet>
+        <amx:facet name="primary">
+       
+            <amx:commandLink actionListener="#{bindings.gotoSpringboard.execute}" id="cl1">
+                    <amx:image inlineStyle="width:30px;height:30px;margin-top:-6px" source="/images/springboard.png" id="i1"/>
+            </amx:commandLink>
+        </amx:facet>
+       
+       
+        
+        <amx:spacer id="horiz1" height="15"/>
+        <amx:spacer id="vert1" width="15"/>
+        <amx:commandLink
+                styleClass="commandLink"
+                      action="GET_PROFILE" id="cl11">
+                <?audit suppress oracle.ide.xml.validation-error?>
+                <?audit suppress oracle.maf.warning-missing-shortDesc?>
+                <amx:image  
+                
+                styleClass="commandLink"
+                source="/images/MyProfile.png" id="i2"/>
+            </amx:commandLink>
+        
+        <amx:spacer id="vert2" width="20"/>
+        <amx:commandLink action="CREATE_ABS" id="cl31"
+                    styleClass="commandLink">
+                    <amx:setPropertyListener id="spl3" from="#{bindings.P_PERSON_ID.inputValue}"
+                                                      to="#{pageFlowScope.PersonID}"/>
+                    <amx:setPropertyListener id="spl4" from="#{bindings.ATTRIBUTE1.inputValue}"
+                                                    to="#{pageFlowScope.BusGroupID}"/>     
+                <?audit suppress oracle.ide.xml.validation-error?>
+                <?audit suppress oracle.maf.warning-missing-shortDesc?>
+                <amx:image styleClass="commandLink" source="/images/NewVacation.png" id="i4"/>
+            </amx:commandLink>
+          
+        <amx:spacer id="horiz2" height="20"/>
+        <amx:spacer id="vert3" width="15"/>
+      
+            <amx:commandLink action="GET_VACATION_BAL" id="cl12" styleClass="commandLink">
+                    <amx:setPropertyListener id="spl1" from="#{bindings.P_PERSON_ID.inputValue}"
+                                                      to="#{pageFlowScope.PersonID}"/>
+                    <amx:setPropertyListener id="spl2" from="#{bindings.ATTRIBUTE1.inputValue}"
+                                                    to="#{pageFlowScope.BusGroupID}"/>           
+            <?audit suppress oracle.ide.xml.validation-error?>
+                <?audit suppress oracle.maf.warning-missing-shortDesc?>
+                <amx:image styleClass="commandLink" source="/images/MyVacation.png" id="i3"/>
+            </amx:commandLink>
+            
+          <amx:spacer id="vert4" width="20"/>
+             <amx:commandLink action="GET_WORKLIST" id="cl32" styleClass="commandLink">
+<amx:setPropertyListener id="spl5" from="#{bindings.P_PERSON_ID.inputValue}"
+                                                      to="#{pageFlowScope.PersonID}"/>
+                    <amx:setPropertyListener id="spl6" from="#{bindings.ATTRIBUTE1.inputValue}"
+                                                    to="#{pageFlowScope.BusGroupID}"/>     			 
+                <?audit suppress oracle.ide.xml.validation-error?>
+                <?audit suppress oracle.maf.warning-missing-shortDesc?>
+                <amx:image styleClass="commandLink" source="/images/WorkList.png" id="i5"/>
+            </amx:commandLink>
+            
+        
+        <amx:panelFormLayout id="pfl1" rendered="false">
+            <amx:panelLabelAndMessage label="#{bindings.P_PERSON_ID.hints.label}" id="plam1">
+                <amx:outputText value="#{bindings.P_PERSON_ID.inputValue}" id="ot2"/>
+            </amx:panelLabelAndMessage>
+            <amx:panelLabelAndMessage label="#{bindings.EMPLOYEE_NUMBER.hints.label}" id="plam3">
+                <amx:outputText value="#{bindings.EMPLOYEE_NUMBER.inputValue}" id="ot4"/>
+            </amx:panelLabelAndMessage>
+            <amx:panelLabelAndMessage label="#{bindings.EMP_ORGANIZATION.hints.label}" id="plam2">
+                <amx:outputText value="#{bindings.EMP_ORGANIZATION.inputValue}" id="ot3"/>
+            </amx:panelLabelAndMessage>
+            <amx:panelLabelAndMessage label="#{bindings.ATTRIBUTE1.hints.label}" id="plam4">
+                <amx:outputText value="#{bindings.ATTRIBUTE1.inputValue}" id="ot5"/>
+            </amx:panelLabelAndMessage>            
+        </amx:panelFormLayout>
+    </amx:panelPage>
+</amx:view>

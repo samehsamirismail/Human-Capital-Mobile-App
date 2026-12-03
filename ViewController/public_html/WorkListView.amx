@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+  <amx:panelPage id="pp1">
+    <amx:facet name="header">
+      <amx:outputText value="Header" id="ot1"/>
+    </amx:facet>
+        <amx:facet name="primary">
+            <amx:commandLink action="__back" id="cl1">
+                    <amx:image inlineStyle="width:30px;height:30px;margin-top:-6px" source="/images/springboard.png" id="i1"/>
+            </amx:commandLink>
+        </amx:facet>
+    <amx:panelFormLayout id="pfl1">
+      <amx:inputText value="#{bindings.P_BUSINESS_GROUP_ID.inputValue}"
+                     label="#{bindings.P_BUSINESS_GROUP_ID.hints.label}" id="it1" rendered="false"/>
+      <amx:inputText value="#{bindings.P_PERSON_ID.inputValue}" label="#{bindings.P_PERSON_ID.hints.label}" id="it2"
+                     rendered="false"/>
+    </amx:panelFormLayout>
+    <amx:commandButton actionListener="#{bindings.GET_ABSENCE_HISTORY.execute}" text="GET_ABSENCE_HISTORY"
+                       disabled="#{!bindings.GET_ABSENCE_HISTORY.enabled}" id="cb4">
+                      <amx:setPropertyListener id="spl3"   from ="#{pageFlowScope.BusGroupID}"
+                                        to ="#{bindings.P_BUSINESS_GROUP_ID.inputValue}"/>
+                      <amx:setPropertyListener id="spl4" from="#{pageFlowScope.PersonID}"
+                                        to = "#{bindings.P_PERSON_ID.inputValue}"/>
+                       </amx:commandButton>
+    <amx:listView var="row" value="#{bindings.P_ABSENCE_ARRAY_ITEM1.collectionModel}"
+                  fetchSize="#{bindings.P_ABSENCE_ARRAY_ITEM1.rangeSize}"
+                  selectedRowKeys="#{bindings.P_ABSENCE_ARRAY_ITEM1.collectionModel.selectedRow}"
+                  selectionListener="#{bindings.P_ABSENCE_ARRAY_ITEM1.collectionModel.makeCurrent}"
+                  showMoreStrategy="autoScroll" bufferStrategy="viewport" id="lv1">
+      <amx:listItem id="li1">
+        <amx:tableLayout width="100%" id="tl1">
+            
+            <amx:rowLayout id="rl3">
+                <amx:cellFormat id="cf5" halign="center">
+                    <amx:outputText value="#{row.ABSENCE_CATEGORY}" id="ot4"/>
+                </amx:cellFormat>
+                <amx:cellFormat id="cf7" halign="center">
+                    <amx:outputText value="#{row.APPROVAL_STATUS}" id="ot5"/>
+                </amx:cellFormat>
+            </amx:rowLayout>
+            
+            <amx:rowLayout id="rl1">
+                <amx:cellFormat id="cf1" halign="end">
+                    <amx:outputText value="From: " id="ot6"/>
+                </amx:cellFormat>
+                
+                <amx:cellFormat id="cf2" halign="start">
+                    <amx:outputText value="#{row.START_DATE}" id="ot3" >
+                      <amx:convertDateTime pattern="#{bindings.P_ABSENCE_ARRAY_ITEM1.hints.START_DATE.format}" id="cdt3"/>
+                    </amx:outputText>                    
+                </amx:cellFormat>
+                
+                <amx:cellFormat id="cf6" halign="end">
+                    <amx:outputText value="To: " id="ot7"/>
+                </amx:cellFormat>
+                
+                <amx:cellFormat id="cf8" halign="start">
+                    <amx:outputText value="#{row.END_DATE}" id="ot80">
+                      <amx:convertDateTime pattern="#{bindings.P_ABSENCE_ARRAY_ITEM1.hints.END_DATE.format}" id="cdt6"/>
+                    </amx:outputText>                    
+                </amx:cellFormat>
+                
+            </amx:rowLayout>    
+                
+             
+            
+        </amx:tableLayout>
+      </amx:listItem>
+      
+    </amx:listView>
+  </amx:panelPage>
+</amx:view>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.2.36" id="VacationViewPageDef"
+                Package="ejd.maf.mobile.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables">
+      <variable Type="java.math.BigDecimal" Name="GET_LEAVE_ENTITLEMENT_Return" IsQueriable="false" IsUpdateable="0"
+                DefaultValue="${bindings.GET_LEAVE_ENTITLEMENT.result}"/>
+    </variableIterator>
+    <iterator Binds="root" RangeSize="25" DataControl="VACATIONS_DC" id="VACATIONS_DCIterator"/>
+    <accessorIterator MasterBinding="VACATIONS_DCIterator" Binds="GET_LEAVE_ENTITLEMENT_parameters" RangeSize="25"
+                      DataControl="VACATIONS_DC" BeanClass="VACATIONS_DC.Types.GET_LEAVE_ENTITLEMENT"
+                      id="GET_LEAVE_ENTITLEMENT_parametersIterator"/>
+    <accessorIterator MasterBinding="GET_LEAVE_ENTITLEMENT_parametersIterator" Binds="body" RangeSize="25"
+                      DataControl="VACATIONS_DC" BeanClass="VACATIONS_DC.Types.GET_LEAVE_ENTITLEMENT.body"
+                      id="bodyIterator"/>
+  </executables>
+  <bindings>
+    <attributeValues IterBinding="bodyIterator" id="P_PERSON_ID">
+      <AttrNames>
+        <Item Value="P_PERSON_ID"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="bodyIterator" id="P_EFFECTIVE_DATE">
+      <AttrNames>
+        <Item Value="P_EFFECTIVE_DATE"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="bodyIterator" id="P_BUSINESS_GROUP_ID">
+      <AttrNames>
+        <Item Value="P_BUSINESS_GROUP_ID"/>
+      </AttrNames>
+    </attributeValues>
+    <methodAction id="GET_LEAVE_ENTITLEMENT" RequiresUpdateModel="true" Action="invokeMethod"
+                  MethodName="GET_LEAVE_ENTITLEMENT" IsViewObjectMethod="false" DataControl="VACATIONS_DC"
+                  InstanceName="data.VACATIONS_DC"
+                  ReturnName="data.VACATIONS_DC.methodResults.GET_LEAVE_ENTITLEMENT_VACATIONS_DC_GET_LEAVE_ENTITLEMENT_result">
+      <NamedData NDName="SOAHeader" NDType="java.lang.Object"/>
+      <NamedData NDName="body" NDValue="${bindings.bodyIterator.currentRow.dataProvider}" NDType="java.lang.Object"/>
+    </methodAction>
+    <attributeValues IterBinding="variables" id="Return">
+      <AttrNames>
+        <Item Value="GET_LEAVE_ENTITLEMENT_Return"/>
+      </AttrNames>
+    </attributeValues>
+  </bindings>
+</pageDefinition>

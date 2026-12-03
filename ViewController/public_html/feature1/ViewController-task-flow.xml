@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="windows-1252" ?>
+<adfc-mobile-config xmlns="http://xmlns.oracle.com/adf/controller" version="1.0">
+  <task-flow-definition id="ViewController-task-flow">
+    <default-activity>LoginView</default-activity>
+    <view id="Create_Absense">
+      <page>/Create_Absense.amx</page>
+    </view>
+    <view id="Abs_Resp">
+      <page>/Abs_Resp.amx</page>
+    </view>
+    <view id="MainView">
+      <page>/MainView.amx</page>
+    </view>
+    <view id="LoginView">
+      <page>/LoginView.amx</page>
+    </view>
+    <router id="LoginRouter">
+      <case id="__8">
+        <expression>#{pageFlowScope.LogResp == "Y"}</expression>
+        <outcome>LOG_SUCCESS</outcome>
+      </case>
+      <case id="__14">
+        <expression>#{pageFlowScope.LogResp == "N"}</expression>
+        <outcome>LOG_FAIL</outcome>
+      </case>
+      <default-outcome>LOG_SUCCESS</default-outcome>
+    </router>
+    <view id="ProfileView1">
+      <page>/TestView1.amx</page>
+    </view>
+    <view id="Vacview1">
+      <page>/Vacview1.amx</page>
+    </view>
+    <method-call id="CalcVacationBalance">
+      <method>#{bindings.CalcVacationBalance.execute}</method>
+      <outcome>
+        <fixed-outcome>View_VAC_BAL</fixed-outcome>
+      </outcome>
+    </method-call>
+    <view id="WorkListView">
+      <page>/WorkListView.amx</page>
+    </view>
+    <control-flow-rule id="__3">
+      <from-activity-id>MainView</from-activity-id>
+      <control-flow-case id="__4">
+        <from-outcome>CREATE_ABS</from-outcome>
+        <to-activity-id>Create_Absense</to-activity-id>
+      </control-flow-case>
+      <control-flow-case id="__5">
+        <from-outcome>GET_VACATION_BAL</from-outcome>
+        <to-activity-id>CalcVacationBalance</to-activity-id>
+      </control-flow-case>
+      <control-flow-case id="__7">
+        <from-outcome>GET_PROFILE</from-outcome>
+        <to-activity-id>ProfileView1</to-activity-id>
+      </control-flow-case>
+      <control-flow-case id="__1">
+        <from-outcome>GET_WORKLIST</from-outcome>
+        <to-activity-id>WorkListView</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <control-flow-rule id="__9">
+      <from-activity-id>LoginView</from-activity-id>
+      <control-flow-case id="__10">
+        <from-outcome>LOG_RT</from-outcome>
+        <to-activity-id>LoginRouter</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <control-flow-rule id="__11">
+      <from-activity-id>LoginRouter</from-activity-id>
+      <control-flow-case id="__12">
+        <from-outcome>LOG_SUCCESS</from-outcome>
+        <to-activity-id>MainView</to-activity-id>
+      </control-flow-case>
+      <control-flow-case id="__13">
+        <from-outcome>LOG_FAIL</from-outcome>
+        <to-activity-id>LoginView</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <control-flow-rule id="__6">
+      <from-activity-id>CalcVacationBalance</from-activity-id>
+      <control-flow-case id="__15">
+        <from-outcome>View_VAC_BAL</from-outcome>
+        <to-activity-id>Vacview1</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+    <control-flow-rule id="__16">
+      <from-activity-id>Create_Absense</from-activity-id>
+      <control-flow-case id="__17">
+        <from-outcome>ABS_RESP</from-outcome>
+        <to-activity-id>Abs_Resp</to-activity-id>
+      </control-flow-case>
+    </control-flow-rule>
+  </task-flow-definition>
+</adfc-mobile-config>

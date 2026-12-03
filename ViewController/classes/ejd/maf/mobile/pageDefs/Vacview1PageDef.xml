@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<pageDefinition xmlns="http://xmlns.oracle.com/adfm/uimodel" version="12.1.3.2.36" id="Vacview1PageDef"
+                Package="ejd.maf.mobile.pageDefs">
+  <parameters/>
+  <executables>
+    <variableIterator id="variables"/>
+    <iterator Binds="root" RangeSize="25" DataControl="POJO_DC" id="POJO_DCIterator"/>
+    <iterator Binds="root" RangeSize="25" DataControl="VAC_HSTR_DC" id="VAC_HSTR_DCIterator"/>
+    <accessorIterator MasterBinding="VAC_HSTR_DCIterator" Binds="GET_ABSENCE_HISTORY_parameters" RangeSize="25"
+                      DataControl="VAC_HSTR_DC" BeanClass="VAC_HSTR_DC.Types.GET_ABSENCE_HISTORY"
+                      id="GET_ABSENCE_HISTORY_parametersIterator"/>
+    <accessorIterator MasterBinding="GET_ABSENCE_HISTORY_parametersIterator" Binds="body" RangeSize="25"
+                      DataControl="VAC_HSTR_DC" BeanClass="VAC_HSTR_DC.Types.GET_ABSENCE_HISTORY.body"
+                      id="bodyIterator"/>
+    <methodIterator Binds="GET_ABSENCE_HISTORY.result" DataControl="VAC_HSTR_DC" RangeSize="25"
+                    BeanClass="ejd.maf.mobile.VAC_HSTR_DC.GET_ABSENCE_HISTORY.P_ABSENCE_ARRAY"
+                    id="GET_ABSENCE_HISTORYIterator"/>
+    <accessorIterator MasterBinding="GET_ABSENCE_HISTORYIterator" Binds="P_ABSENCE_ARRAY_ITEM" RangeSize="25"
+                      DataControl="VAC_HSTR_DC"
+                      BeanClass="ejd.maf.mobile.VAC_HSTR_DC.GET_ABSENCE_HISTORY.P_ABSENCE_ARRAY.P_ABSENCE_ARRAY_ITEM"
+                      id="P_ABSENCE_ARRAY_ITEMIterator"/>
+  </executables>
+  <bindings>
+    <attributeValues IterBinding="POJO_DCIterator" id="vacationBalance">
+      <AttrNames>
+        <Item Value="vacationBalance"/>
+      </AttrNames>
+    </attributeValues>
+    <methodAction id="CalcVacationBalancs" RequiresUpdateModel="true" Action="invokeMethod"
+                  MethodName="CalcVacationBalancs" IsViewObjectMethod="false" DataControl="POJO_DC"
+                  InstanceName="data.POJO_DC.dataProvider"/>
+    <methodAction id="CalcVacationBalance" RequiresUpdateModel="true" Action="invokeMethod"
+                  MethodName="CalcVacationBalance" IsViewObjectMethod="false" DataControl="POJO_DC"
+                  InstanceName="data.POJO_DC.dataProvider"/>
+    <attributeValues IterBinding="bodyIterator" id="P_BUSINESS_GROUP_ID">
+      <AttrNames>
+        <Item Value="P_BUSINESS_GROUP_ID"/>
+      </AttrNames>
+    </attributeValues>
+    <attributeValues IterBinding="bodyIterator" id="P_PERSON_ID">
+      <AttrNames>
+        <Item Value="P_PERSON_ID"/>
+      </AttrNames>
+    </attributeValues>
+    <methodAction id="GET_ABSENCE_HISTORY" RequiresUpdateModel="true" Action="invokeMethod"
+                  MethodName="GET_ABSENCE_HISTORY" IsViewObjectMethod="false" DataControl="VAC_HSTR_DC"
+                  InstanceName="data.VAC_HSTR_DC"
+                  ReturnName="data.VAC_HSTR_DC.methodResults.GET_ABSENCE_HISTORY_VAC_HSTR_DC_GET_ABSENCE_HISTORY_result">
+      <NamedData NDName="SOAHeader" NDType="java.lang.Object"/>
+      <NamedData NDName="body" NDValue="${bindings.bodyIterator.currentRow.dataProvider}" NDType="java.lang.Object"/>
+    </methodAction>
+    <tree IterBinding="P_ABSENCE_ARRAY_ITEMIterator" id="P_ABSENCE_ARRAY_ITEM">
+      <nodeDefinition DefName="ejd.maf.mobile.VAC_HSTR_DC.GET_ABSENCE_HISTORY.P_ABSENCE_ARRAY.P_ABSENCE_ARRAY_ITEM"
+                      Name="P_ABSENCE_ARRAY_ITEM0">
+        <AttrNames>
+          <Item Value="START_DATE"/>
+          <Item Value="ABSENCE_HOURS"/>
+          <Item Value="ABSENCE_TYPE"/>
+          <Item Value="END_DATE"/>
+          <Item Value="ABSENCE_CATEGORY"/>
+          <Item Value="APPROVAL_STATUS"/>
+        </AttrNames>
+      </nodeDefinition>
+    </tree>
+  </bindings>
+</pageDefinition>

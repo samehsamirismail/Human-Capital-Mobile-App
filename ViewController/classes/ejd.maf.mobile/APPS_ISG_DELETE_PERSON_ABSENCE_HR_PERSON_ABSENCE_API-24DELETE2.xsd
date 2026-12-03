@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<schema targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/delete_person_absence/" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:db="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/delete_person_absence/" elementFormDefault="qualified">
+  <element name="InputParameters">
+    <complexType>
+      <sequence>
+        <element name="P_VALIDATE" type="int" db:index="1" db:type="INTEGER" minOccurs="0" nillable="true"/>
+        <element name="P_ABSENCE_ATTENDANCE_ID" type="decimal" db:index="2" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_OBJECT_VERSION_NUMBER" type="decimal" db:index="3" db:type="NUMBER" minOccurs="0" nillable="true"/>
+        <element name="P_CALLED_FROM" type="decimal" db:index="4" db:type="NUMBER" minOccurs="0" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

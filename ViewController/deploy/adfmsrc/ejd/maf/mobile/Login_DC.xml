@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<JavaBean xmlns="http://xmlns.oracle.com/adfm/beanmodel" version="12.1.3.13.52" id="Login_DC" Package="ejd.maf.mobile"
+          BeanClass="ejd.maf.mobile.Login_DC" isJavaBased="false">
+  <AccessorAttribute id="VALIDATE_LOGIN_parameters" IsCollection="false" BeanClass="Login_DC.Types.VALIDATE_LOGIN"/>
+  <MethodAccessor IsCollection="false" Type="java.lang.String" id="VALIDATE_LOGIN" ReturnNodeName="Return">
+    <ParameterInfo id="SOAHeader" Type="java.lang.Object" isStructured="false">
+      <Properties>
+        <Property Name="__SET_INITIAL_VALUE" Value="true"/>
+        <Property Name="__alternate_param_type__" Value="java.util.Map"/>
+      </Properties>
+    </ParameterInfo>
+    <ParameterInfo id="body" Type="java.lang.Object" isStructured="false">
+      <Properties>
+        <Property Name="__SET_INITIAL_VALUE" Value="true"/>
+        <Property Name="__alternate_param_type__" Value="java.util.Map"/>
+      </Properties>
+    </ParameterInfo>
+  </MethodAccessor>
+</JavaBean>

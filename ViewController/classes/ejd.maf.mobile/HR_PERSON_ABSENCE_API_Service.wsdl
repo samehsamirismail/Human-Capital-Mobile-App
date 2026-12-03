@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<definitions name="HR_PERSON_ABSENCE_API" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/" xmlns:tns="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns1="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/create_person_absence/" xmlns:tns2="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/delete_person_absence/" xmlns:tns3="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/update_person_absence/">
+  <types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/create_person_absence/">
+      <include schemaLocation="APPS_ISG_CREATE_PERSON_ABSENCE_HR_PERSON_ABSENCE_API-24CREATE1.xsd"/>
+    </schema>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/delete_person_absence/">
+      <include schemaLocation="APPS_ISG_DELETE_PERSON_ABSENCE_HR_PERSON_ABSENCE_API-24DELETE2.xsd"/>
+    </schema>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/update_person_absence/">
+      <include schemaLocation="APPS_ISG_UPDATE_PERSON_ABSENCE_HR_PERSON_ABSENCE_API-24UPDATE3.xsd"/>
+    </schema>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://xmlns.oracle.com/apps/per/soaprovider/plsql/hr_person_absence_api/">
+      <element name="SOAHeader">
+        <complexType>
+          <sequence>
+            <element name="Responsibility" minOccurs="0" type="string"/>
+            <element name="RespApplication" minOccurs="0" type="string"/>
+            <element name="SecurityGroup" minOccurs="0" type="string"/>
+            <element name="NLSLanguage" minOccurs="0" type="string"/>
+            <element name="Org_Id" minOccurs="0" type="string"/>
+          </sequence>
+        </complexType>
+      </element>
+    </schema>
+  </types>
+  <message name="CREATE_PERSON_ABSENCE_Input_Msg">
+    <part name="header" element="tns:SOAHeader"/>
+    <part name="body" element="tns1:InputParameters"/>
+  </message>
+  <message name="CREATE_PERSON_ABSENCE_Output_Msg">
+    <part name="body" element="tns1:OutputParameters"/>
+  </message>
+  <message name="DELETE_PERSON_ABSENCE_Input_Msg">
+    <part name="header" element="tns:SOAHeader"/>
+    <part name="body" element="tns2:InputParameters"/>
+  </message>
+  <message name="UPDATE_PERSON_ABSENCE_Input_Msg">
+    <part name="header" element="tns:SOAHeader"/>
+    <part name="body" element="tns3:InputParameters"/>
+  </message>
+  <message name="UPDATE_PERSON_ABSENCE_Output_Msg">
+    <part name="body" element="tns3:OutputParameters"/>
+  </message>
+  <portType name="HR_PERSON_ABSENCE_API_PortType">
+    <operation name="CREATE_PERSON_ABSENCE">
+      <input message="tns:CREATE_PERSON_ABSENCE_Input_Msg"/>
+      <output message="tns:CREATE_PERSON_ABSENCE_Output_Msg"/>
+    </operation>
+    <operation name="DELETE_PERSON_ABSENCE">
+      <input message="tns:DELETE_PERSON_ABSENCE_Input_Msg"/>
+    </operation>
+    <operation name="UPDATE_PERSON_ABSENCE">
+      <input message="tns:UPDATE_PERSON_ABSENCE_Input_Msg"/>
+      <output message="tns:UPDATE_PERSON_ABSENCE_Output_Msg"/>
+    </operation>
+  </portType>
+  <binding name="HR_PERSON_ABSENCE_API_Binding" type="tns:HR_PERSON_ABSENCE_API_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="CREATE_PERSON_ABSENCE">
+      <soap:operation soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/"/>
+      <input>
+        <soap:header message="tns:CREATE_PERSON_ABSENCE_Input_Msg" part="header" use="literal"/>
+        <soap:body use="literal" parts="body"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+    <operation name="DELETE_PERSON_ABSENCE">
+      <soap:operation soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/"/>
+      <input>
+        <soap:header message="tns:DELETE_PERSON_ABSENCE_Input_Msg" part="header" use="literal"/>
+        <soap:body use="literal" parts="body"/>
+      </input>
+    </operation>
+    <operation name="UPDATE_PERSON_ABSENCE">
+      <soap:operation soapAction="http://192.168.1.8:8000/webservices/SOAProvider/plsql/hr_person_absence_api/"/>
+      <input>
+        <soap:header message="tns:UPDATE_PERSON_ABSENCE_Input_Msg" part="header" use="literal"/>
+        <soap:body use="literal" parts="body"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+  <service name="HR_PERSON_ABSENCE_API_Service">
+    <port name="HR_PERSON_ABSENCE_API_Port" binding="tns:HR_PERSON_ABSENCE_API_Binding">
+      <soap:address location="http://localhost:7101/HRDEMO_SOAP01-ViewController-context-root/HR_AbsenseService"/>
+    </port>
+  </service>
+</definitions>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<adfmf:application xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:adfmf="http://xmlns.oracle.com/adf/mf"
+                   version="1.0" name="HRDEMO_SOAP01" id="com.company.HRDEMO_SOAP01"
+                   appControllerFolder="ApplicationController" listener-class="ejd.maf.app.LifeCycleListenerImpl">
+  <adfmf:featureReference id="fr1" showOnNavigationBar="false" showOnSpringboard="false" refId="feature1"/>
+</adfmf:application>

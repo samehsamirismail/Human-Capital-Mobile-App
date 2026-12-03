@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+  <amx:panelPage id="pp1">
+    <amx:facet name="header">
+      <amx:outputText value="Header" id="ot1"/>
+    </amx:facet>
+    <amx:facet name="primary">
+      <amx:commandButton id="cb1"/>
+    </amx:facet>
+    <amx:facet name="secondary">
+      <amx:commandButton id="cb2"/>
+    </amx:facet>
+    <amx:panelFormLayout id="pfl1">
+      <amx:panelLabelAndMessage label="#{bindings.P_PERSON_ID.hints.label}" id="plam7">
+        <amx:outputText value="#{bindings.P_PERSON_ID.inputValue}" id="ot8"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.USER_NAME.hints.label}" id="plam11">
+        <amx:outputText value="#{bindings.USER_NAME.inputValue}" id="ot12"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.EMPLOYEE_NUMBER.hints.label}" id="plam10">
+        <amx:outputText value="#{bindings.EMPLOYEE_NUMBER.inputValue}" id="ot11"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.EMAIL_ADDRESS.hints.label}" id="plam1">
+        <amx:outputText value="#{bindings.EMAIL_ADDRESS.inputValue}" id="ot2"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.POSITION.hints.label}" id="plam2">
+        <amx:outputText value="#{bindings.POSITION.inputValue}" id="ot3"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.EMP_ORGANIZATION.hints.label}" id="plam8">
+        <amx:outputText value="#{bindings.EMP_ORGANIZATION.inputValue}" id="ot9"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.PHONE_NUMBER.hints.label}" id="plam9">
+        <amx:outputText value="#{bindings.PHONE_NUMBER.inputValue}" id="ot10"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.ATTRIBUTE1.hints.label}" id="plam4">
+        <amx:outputText value="#{bindings.ATTRIBUTE1.inputValue}" id="ot5"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.ATTRIBUTE2.hints.label}" id="plam5">
+        <amx:outputText value="#{bindings.ATTRIBUTE2.inputValue}" id="ot6"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.ATTRIBUTE3.hints.label}" id="plam3">
+        <amx:outputText value="#{bindings.ATTRIBUTE3.inputValue}" id="ot4"/>
+      </amx:panelLabelAndMessage>
+      <amx:panelLabelAndMessage label="#{bindings.ATTRIBUTE4.hints.label}" id="plam6">
+        <amx:outputText value="#{bindings.ATTRIBUTE4.inputValue}" id="ot7"/>
+      </amx:panelLabelAndMessage>
+    </amx:panelFormLayout>
+  </amx:panelPage>
+</amx:view>

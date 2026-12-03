@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<JavaBean xmlns="http://xmlns.oracle.com/adfm/beanmodel" version="12.1.3.13.52" id="GET_USER_PROFILE_Result"
+          Package="ejd.maf.mobile.PROFILE_DC" BeanClass="ejd.maf.mobile.PROFILE_DC.GET_USER_PROFILE_Result"
+          isJavaBased="false">
+  <Attribute Name="P_PERSON_ID" IsUpdateable="0" Type="java.math.BigDecimal"/>
+  <Attribute Name="USER_NAME" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="EMPLOYEE_NUMBER" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="EMAIL_ADDRESS" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="POSITION" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="EMP_ORGANIZATION" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="PHONE_NUMBER" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="ATTRIBUTE1" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="ATTRIBUTE2" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="ATTRIBUTE3" IsUpdateable="0" Type="java.lang.String"/>
+  <Attribute Name="ATTRIBUTE4" IsUpdateable="0" Type="java.lang.String"/>
+</JavaBean>

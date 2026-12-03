@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<schema targetNamespace="http://xmlns.oracle.com/apps/fnd/soaprovider/plsql/fnd_web_sec/validate_login/" xmlns="http://www.w3.org/2001/XMLSchema" xmlns:db="http://xmlns.oracle.com/apps/fnd/soaprovider/plsql/fnd_web_sec/validate_login/" elementFormDefault="qualified">
+  <element name="InputParameters">
+    <complexType>
+      <sequence>
+        <element name="P_USER" type="string" db:index="1" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+        <element name="P_PWD" type="string" db:index="2" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+  <element name="OutputParameters">
+    <complexType>
+      <sequence>
+        <element name="VALIDATE_LOGIN" type="string" db:index="0" db:type="VARCHAR2" minOccurs="0" nillable="true"/>
+      </sequence>
+    </complexType>
+  </element>
+</schema>

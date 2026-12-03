@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<amx:view xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:amx="http://xmlns.oracle.com/adf/mf/amx"
+          xmlns:dvtm="http://xmlns.oracle.com/adf/mf/amx/dvt">
+  <amx:panelPage id="pp1">
+    <amx:facet name="header">
+      <amx:outputText value="Header" id="ot1"/>
+    </amx:facet>
+        <amx:facet name="primary">
+            <amx:commandLink action="__back" id="cl1">
+                    <amx:image inlineStyle="width:30px;height:30px;margin-top:-6px" source="/images/springboard.png" id="i1"/>
+            </amx:commandLink>
+        </amx:facet>
+    <amx:panelLabelAndMessage label="#{bindings.vacationBalance.hints.label}" id="plam1">      
+      <amx:outputText value="#{pageFlowScope.balance}" id="oot2"/>
+    </amx:panelLabelAndMessage>
+
+  </amx:panelPage>
+</amx:view>
